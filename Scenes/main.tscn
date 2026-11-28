@@ -1,53 +1,44 @@
 [gd_scene format=3 uid="uid://bmy3n1nbilvif"]
 
 [ext_resource type="Script" uid="uid://s0iaehhwh47a" path="res://Scenes/player.gd" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://cjwp3mctten0m" path="res://Resources/player.png" id="2_bo1nx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khjck"]
-size = Vector2(32, 64)
+size = Vector2(8, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wmdq4"]
-size = Vector2(1280, 26)
+size = Vector2(208, 8)
 
 [node name="Main" type="Node2D" unique_id=1010892083]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1409786408]
 position = Vector2(-16, -32)
 script = ExtResource("1_jjgbg")
+speed = 150.0
+jump_vel = -250.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1882305924]
 position = Vector2(16, 32)
+zoom = Vector2(5, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1384877711]
 position = Vector2(16, 32)
 shape = SubResource("RectangleShape2D_khjck")
 
-[node name="ColorRect" type="ColorRect" parent="Player" unique_id=820104998]
-offset_right = 32.0
-offset_bottom = 64.0
-color = Color(0.6965926, 0.5750733, 0.23262686, 1)
-
-[node name="DashCoolDown" type="Timer" parent="Player" unique_id=443780685]
+[node name="Player_Sprite2D" type="Sprite2D" parent="Player" unique_id=1352855141]
 unique_name_in_owner = true
-wait_time = 3.0309999999999997
-one_shot = true
-
-[node name="DashDuration" type="Timer" parent="Player" unique_id=2122851147]
-unique_name_in_owner = true
-wait_time = 0.4
-one_shot = true
+position = Vector2(16, 32)
+texture = ExtResource("2_bo1nx")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=522453431]
 
 [node name="ColorRect2" type="ColorRect" parent="StaticBody2D" unique_id=2014734993]
-offset_left = -640.0
-offset_top = 320.0
-offset_right = 640.0
-offset_bottom = 344.0
+offset_left = -104.0
+offset_top = 40.0
+offset_right = 104.0
+offset_bottom = 48.0
 color = Color(0.54054797, 0.5391607, 0.9257953, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1986000065]
-position = Vector2(0, 333)
+position = Vector2(0, 44)
 shape = SubResource("RectangleShape2D_wmdq4")
-
-[connection signal="timeout" from="Player/DashCoolDown" to="Player" method="_on_dash_cool_down_timeout"]
-[connection signal="timeout" from="Player/DashDuration" to="Player" method="_on_dash_duration_timeout"]

@@ -1,24 +1,22 @@
 extends CharacterBody2D
 
+# export vars
 @export var speed = 300.0
 @export var jump_vel = -400.0
 @export var dash_speed_multip = 2
+@export var grav_multip: float = 0.7
 
-@onready var dash_cooldown = %DashCoolDown
-@onready var dash_duration = %DashDuration
-
+# coded vars cuz who actually hardcodes in this era
 var direction = Vector2(0, 0)
-var is_dashing = false
-var can_dash = true
 var is_double_jump = 2
 
 func _physics_process(delta: float) -> void:
 	
-	direction = Input.get_axis("left", "right")
+	direction = Input.get_axis("left", "right") # input output thing mabob
 	
-	# Add the gravity.
+	# alot of double jump mechanics lol
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * grav_multip
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -31,47 +29,22 @@ func _physics_process(delta: float) -> void:
 		is_double_jump -= 1
 	
 	if is_on_floor() or is_on_ceiling():
-		is_double_jump = 2
+		is_double_jump = 2 #wait is this hard coding~
+	# there was probably a better way to code that tbf but its alright
 	
-	# left and right movement + dash
-	if is_dashing == false:
-		if direction:
-			velocity.x = direction * speed
-		else:
-			velocity.x = move_toward(velocity.x, 0, speed)
-	else :
-		if direction:
-			can_dash = false
-			
-			dash_duration.start()
-			dash_cooldown.start()
-			
-			velocity.x = direction * speed * dash_speed_multip
-			
-			print("dashing")
-		else:
-			velocity.x = move_toward(velocity.x, 0, speed)
+	# right and left
+	if direction:
+		velocity.x = direction * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
 	
-	if (Input.is_action_just_pressed("dash") and can_dash):
-		is_dashing = true
-
+	# png flippping
+	if direction == 1:
+		%Player_Sprite2D.flip_h = false
+	if direction == -1:
+		%Player_Sprite2D.flip_h = true
 	
 	move_and_slide()
 
-func _on_dash_duration_time_out():
-	is_dashing = false
-	print("dahs finished")
-
-func _on_dash_cooldown_time_out():
-	can_dash = true
-
 func jump():
 	velocity.y = jump_vel
-
-
-func _on_dash_cool_down_timeout() -> void:
-	pass # Replace with function body.
-
-
-func _on_dash_duration_timeout() -> void:
-	pass # Replace with function body.
