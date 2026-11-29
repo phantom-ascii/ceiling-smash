@@ -40,9 +40,9 @@ func _physics_process(delta: float) -> void:
 	
 	# png flippping
 	if direction == 1:
-		%Player_Sprite2D.flip_h = false
-	if direction == -1:
 		%Player_Sprite2D.flip_h = true
+	if direction == -1:
+		%Player_Sprite2D.flip_h = false
 	
 	move_and_slide()
 
